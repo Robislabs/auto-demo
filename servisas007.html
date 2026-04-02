@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servisas 007 | Kokybiškas automobilių remontas Kaune</title>
+    <meta name="description" content="Profesionalus automobilių remontas ir dujų įrangos montavimas Kaune. Oficialus Landi Renzo montuotojas. MB Septintas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0C0C0E;
+            --bg-card: #141416;
+            --bg-card-hover: #1A1A1E;
+            --border: #2A2A2E;
+            --border-light: #3A3A3E;
+            --accent: #E8822A;
+            --accent-light: #F09840;
+            --accent-glow: rgba(232, 130, 42, 0.15);
+            --accent-glow-strong: rgba(232, 130, 42, 0.25);
+            --text: #F5F5F7;
+            --text-secondary: #A0A0A8;
+            --text-muted: #6B6B73;
+            --success: #34C759;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(12, 12, 14, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-cta {
+            background: var(--accent) !important;
+            color: var(--bg) !important;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 600 !important;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-light) !important;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            z-index: 99;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 0;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://www.automobiliuremontas.lt/wp-content/uploads/2009/03/Copy-of-servisas-007-2.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.3);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(12,12,14,0.5) 0%, rgba(12,12,14,0.85) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 140px 24px 80px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 100px;
+            border: 1px solid var(--accent);
+            background: var(--accent-glow);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 28px;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            max-width: 800px;
+            margin: 0 auto 24px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: var(--accent);
+            color: var(--bg);
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 30px var(--accent-glow-strong);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: rgba(255,255,255,0.08);
+            color: var(--text);
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 64px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .hero-stat .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ── SECTIONS ── */
+        section {
+            padding: 80px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 12px auto 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ── SERVICES ── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .service-card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-card-content {
+            padding: 20px 24px 24px;
+        }
+
+        .service-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ── GAS EQUIPMENT ── */
+        .gas-section {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gas-brands {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .gas-brand-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .gas-brand-card:hover {
+            border-color: var(--accent);
+        }
+
+        .gas-brand-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gas-brand-content {
+            padding: 24px;
+        }
+
+        .gas-brand-content .brand-name {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .gas-brand-content .brand-origin {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .gas-brand-content .brand-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .gas-brand-content .models {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .gas-brand-content .model-tag {
+            font-size: 12px;
+            padding: 4px 10px;
+            background: var(--accent-glow);
+            color: var(--accent);
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .gas-price-highlight {
+            text-align: center;
+            margin-top: 48px;
+            padding: 32px;
+            background: var(--bg);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gas-price-highlight .price {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .gas-price-highlight .price-label {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .gas-price-highlight .price-note {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        /* ── GALLERY ── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        .gallery-grid .gallery-wide {
+            grid-column: span 2;
+        }
+
+        /* ── WHY US ── */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .why-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .why-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .why-card .why-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .why-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .why-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ── REVIEWS ── */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .review-stars {
+            color: var(--accent);
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        .review-author {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* ── FINANCING ── */
+        .financing-banner {
+            background: linear-gradient(135deg, var(--accent-glow-strong) 0%, var(--bg-card) 100%);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            padding: 48px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .financing-banner h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .financing-banner p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .financing-tags {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .financing-tag {
+            padding: 8px 20px;
+            background: var(--accent-glow);
+            border: 1px solid var(--accent);
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* ── CONTACT ── */
+        .contact-section {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-item-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            background: var(--accent-glow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .contact-item-text h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-item-text p,
+        .contact-item-text a {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            line-height: 1.5;
+        }
+
+        .contact-item-text a:hover {
+            color: var(--accent);
+        }
+
+        .contact-map {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            height: 100%;
+            min-height: 300px;
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(0.5) brightness(0.8);
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .hero-content {
+                padding: 120px 20px 60px;
+            }
+
+            .hero-stats {
+                gap: 32px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gas-brands {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid .gallery-wide {
+                grid-column: span 1;
+            }
+
+            .gallery-grid img {
+                height: 160px;
+            }
+
+            .financing-banner {
+                padding: 32px 24px;
+            }
+
+            .gas-price-highlight .price {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navbar-inner">
+        <a href="#" class="logo">
+            <img src="https://www.automobiliuremontas.lt/wp-content/uploads/2015/02/logo_white.png" alt="Servisas 007 logotipas">
+            <span class="logo-text">SERVISAS <span>007</span></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#paslaugos">Paslaugos</a></li>
+            <li><a href="#dujos">Dujų įranga</a></li>
+            <li><a href="#kodel-mes">Kodėl mes</a></li>
+            <li><a href="#atsiliepimai">Atsiliepimai</a></li>
+            <li><a href="#kontaktai" class="nav-cta">Susisiekti</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="document.querySelector('.mobile-menu').classList.toggle('active')" aria-label="Meniu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+    </div>
+</nav>
+<div class="mobile-menu">
+    <a href="#paslaugos" onclick="this.parentElement.classList.remove('active')">Paslaugos</a>
+    <a href="#dujos" onclick="this.parentElement.classList.remove('active')">Dujų įranga</a>
+    <a href="#kodel-mes" onclick="this.parentElement.classList.remove('active')">Kodėl mes</a>
+    <a href="#atsiliepimai" onclick="this.parentElement.classList.remove('active')">Atsiliepimai</a>
+    <a href="#kontaktai" onclick="this.parentElement.classList.remove('active')">Susisiekti</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            Oficialus Landi Renzo montuotojas
+        </div>
+        <h1>Kokybiškas automobilių <span class="highlight">remontas</span> Kaune</h1>
+        <p>Profesionalus autoservisas su daugiamete patirtimi. Dujų įrangos montavimas, stabdžių remontas, variklio darbai ir daugiau.</p>
+        <div class="hero-buttons">
+            <a href="tel:+37067159550" class="btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Skambinti dabar
+            </a>
+            <a href="#kontaktai" class="btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Rašyti žinutę
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="number">3</div>
+                <div class="label">Montavimo vietos</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number">15+</div>
+                <div class="label">Kamerų apsauga</div>
+            </div>
+            <div class="hero-stat">
+                <div class="number">0%</div>
+                <div class="label">Išsimokėjimas</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="paslaugos">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Paslaugos</div>
+            <h2 class="section-title">Visi automobilių darbai vienoje vietoje</h2>
+            <p class="section-subtitle">Nuo dujų įrangos montavimo iki pilno automobilio remonto</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <img class="service-card-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/04/SLAIDERIUI-760x426.jpg" alt="Dujų įrangos montavimas">
+                <div class="service-card-content">
+                    <h3>Dujų įrangos montavimas</h3>
+                    <p>Oficialus Landi Renzo, STAG ir BRC montuotojas. Tinka ir tiesioginio įpurškimo varikliams (FSI, TFSI, TSI, GDI).</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-card-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/stabdziai_slaideriui-760x426.jpg" alt="Stabdžių remontas">
+                <div class="service-card-content">
+                    <h3>Stabdžių remontas</h3>
+                    <p>Stabdžių diskų ir kaladėlių keitimas, suportų restauravimas, stabdžių skysčio keitimas. ATE dalys.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-card-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/dirzo_slaideriui-760x426.jpg" alt="Variklio darbai">
+                <div class="service-card-content">
+                    <h3>Variklio darbai</h3>
+                    <p>Paskirstymo diržo keitimas, kaitinimo žvakių keitimas, BMW Vanos sistemos remontas, vandens siurblio keitimas.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-card-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/04/sankaba_slaideriui-760x426.jpg" alt="Sankaba ir smagratis">
+                <div class="service-card-content">
+                    <h3>Sankaba ir smagratis</h3>
+                    <p>Sankabos keitimas, vienamasių ir dvimasių smagračio keitimas, sankabos išrimo guolio keitimas.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-card-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2020/06/r1234yf-portai-760x430.jpg" alt="Kondicionavimas">
+                <div class="service-card-content">
+                    <h3>Kondicionavimas</h3>
+                    <p>R1234yf ir R134A pildymas, sistemos nuotėkio diagnostika azotu, dūmų testas sandarumui.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-card-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/fryzas-760x430.jpg" alt="Aušimo sistema">
+                <div class="service-card-content">
+                    <h3>Aušimo sistema</h3>
+                    <p>Aušimo skysčio keitimas, žarnų keitimas, salono pečkos praplovimas, termostato keitimas.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-card-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2018/12/20181026_080926-1-760x430.jpg" alt="Kuro sistema">
+                <div class="service-card-content">
+                    <h3>Kuro sistema</h3>
+                    <p>Kuro vamzdelių keitimas, kuro filtro keitimas, pradurto kuro bako remontas, korozijos šalinimas.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img class="service-card-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2011/04/daugiasv-760x430.jpg" alt="Pakaba ir važiuoklė">
+                <div class="service-card-content">
+                    <h3>Pakaba ir važiuoklė</h3>
+                    <p>Daugiasvertinės pakabos remontas, stabilizatoriaus keitimas, amortizatorių keitimas, pusašių keitimas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GAS EQUIPMENT -->
+<section id="dujos" class="gas-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Dujų įranga</div>
+            <h2 class="section-title">Sutaupykite iki 50% kuro kaštų</h2>
+            <p class="section-subtitle">Montuojame geriausių pasaulio gamintojų dujų įrangos komplektus</p>
+        </div>
+        <div class="gas-brands">
+            <div class="gas-brand-card">
+                <img class="gas-brand-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2020/03/Landi-Renzo-Omegas-Akcija-760x426.jpg" alt="Landi Renzo dujų įranga">
+                <div class="gas-brand-content">
+                    <div class="brand-name">Landi Renzo</div>
+                    <div class="brand-origin">Italija &bull; Oficialus atstovas</div>
+                    <div class="brand-desc">Itališka kokybės garantija. Tinka tiek įprastiniams, tiek tiesioginio įpurškimo varikliams. Plačiausia sistemų linija rinkoje.</div>
+                    <div class="models">
+                        <span class="model-tag">EVO</span>
+                        <span class="model-tag">Omegas</span>
+                        <span class="model-tag">Omegas Direct</span>
+                        <span class="model-tag">Li10 Turbo</span>
+                        <span class="model-tag">GIRS12</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gas-brand-card">
+                <img class="gas-brand-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/04/STAG-slaideris-760x426.jpg" alt="STAG dujų įranga">
+                <div class="gas-brand-content">
+                    <div class="brand-name">STAG</div>
+                    <div class="brand-origin">Lenkija &bull; Populiariausias pasirinkimas</div>
+                    <div class="brand-desc">Platus modelių pasirinkimas nuo ekonomiškų iki aukščiausios klasės. STAG 400 DPI - specialiai tiesioginio įpurškimo varikliams.</div>
+                    <div class="models">
+                        <span class="model-tag">QBox Basic</span>
+                        <span class="model-tag">QBox Plus</span>
+                        <span class="model-tag">QMAX Plus</span>
+                        <span class="model-tag">400 DPI</span>
+                        <span class="model-tag">QNEXT</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gas-brand-card">
+                <img class="gas-brand-img" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/04/v8-FSI-slaideriui-760x426.jpg" alt="BRC dujų įranga">
+                <div class="gas-brand-content">
+                    <div class="brand-name">BRC</div>
+                    <div class="brand-origin">Italija &bull; Premium segmentas</div>
+                    <div class="brand-desc">Aukščiausios klasės dujų įranga su plug-and-play montavimu. Idealiai tinka naujiems automobiliams su sudėtingomis sistemomis.</div>
+                    <div class="models">
+                        <span class="model-tag">Plug &amp; Drive</span>
+                        <span class="model-tag">Sequent 32</span>
+                        <span class="model-tag">Direct Injection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="gas-price-highlight">
+            <div class="price">nuo 690 &euro;</div>
+            <div class="price-label">Landi Renzo EVO montavimas 4 cilindrų varikliui</div>
+            <div class="price-note">Galimas išsimokėjimas per Mokilizingą &bull; 0% palūkanų iki 12 mėn.</div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galerija">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Galerija</div>
+            <h2 class="section-title">Mūsų darbai</h2>
+        </div>
+        <div class="gallery-grid">
+            <img class="gallery-wide" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/b6-tfsi-720x430.jpg" alt="Audi TFSI dujų montavimas">
+            <img src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/184325-s4-audi-2014-desktop-wallpaper-1680x1050-760x430.jpg" alt="Audi S4 dujų įranga">
+            <img src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/Lexus-hybrid-760x430.jpg" alt="Lexus hibridinis automobilis">
+            <img src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/001-2012-volvo-xc90-760x430.jpg" alt="Volvo XC90 dujų montavimas">
+            <img class="gallery-wide" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/20160108_132017-760x430.jpg" alt="Servisas 007 dirbtuvės">
+            <img src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/2010_toyota_prius_hybrid.jpg" alt="Toyota Prius hibridinis">
+        </div>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section id="kodel-mes">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Kodėl mes</div>
+            <h2 class="section-title">Jūsų automobilis geriausiose rankose</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">&#127942;</div>
+                <h3>Oficialus Landi Renzo atstovas</h3>
+                <p>Esame oficialus Landi Renzo dujų įrangos montuotojas ir platintojas Lietuvoje. Visada turime originalių detalių sandėlyje.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#128247;</div>
+                <h3>15+ apsaugos kamerų</h3>
+                <p>Jūsų automobilis stebimas visas 24 valandas. Visa teritorija ir dirbtuvių vidus matomi realiuoju laiku.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#128663;</div>
+                <h3>3 montavimo vietos su keltuvais</h3>
+                <p>Trys pilnai įrengtos darbo vietos su profesionaliais keltuvais. Galime aptarnauti kelis automobilius vienu metu.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#127769;</div>
+                <h3>Nakties bandymai</h3>
+                <p>Po dujų įrangos montavimo automobilis paliekamas nakčiai testavimui. Rytą - garantuotai veikiantis rezultatas.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#128179;</div>
+                <h3>0% išsimokėjimas</h3>
+                <p>Paslaugos išsimokėjimui per Mokilizingą. 0% palūkanų iki 12 mėnesių. Dokumentai sutvarkomi vietoje.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#127775;</div>
+                <h3>Sudėtingi varikliai - mūsų specialybė</h3>
+                <p>Dirbame su FSI, TFSI, TSI, GDI, D4 ir net hibridiniais varikliais. Toyota Prius, Lexus - ne problema.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="atsiliepimai">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Atsiliepimai</div>
+            <h2 class="section-title">Ką sako mūsų klientai</h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">"Puikus autoservisas, viskas laiku, paslaugų kokybė aukščiausia. Rekomenduoju visiems!"</p>
+                <div class="review-author">Google atsiliepimas</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">"Tomas puikiai bendrauja, kokybiškas dujų įrangos montavimas. Išsprendė problemą, kurios niekas kitas negalėjo rasti."</p>
+                <div class="review-author">Google atsiliepimas</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="review-text">"Geriausias servisas Kaune. Profesionalus požiūris, žmoniškos kainos, ir darbas atliktas be jokių nusiskundimų."</p>
+                <div class="review-author">Google atsiliepimas</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FINANCING -->
+<section>
+    <div class="container">
+        <div class="financing-banner">
+            <h3>Paslaugos išsimokėtinai</h3>
+            <p>Nereikia mokėti visos sumos iškart. Sutvarkome dokumentus vietoje per kelias minutes.</p>
+            <div class="financing-tags">
+                <span class="financing-tag">0% palūkanų</span>
+                <span class="financing-tag">Iki 12 mėnesių</span>
+                <span class="financing-tag">Mokilizingas</span>
+                <span class="financing-tag">Dokumentai vietoje</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontaktai" class="contact-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Kontaktai</div>
+            <h2 class="section-title">Susisiekite su mumis</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-item-icon">&#128205;</div>
+                    <div class="contact-item-text">
+                        <h4>Adresas</h4>
+                        <p>Draugystės g. 10G<br>LT-51261, Kaunas</p>
+                        <p style="margin-top: 8px; font-size: 12px; color: var(--text-muted);">Nuo Draugystės gatvės, iškart po VAKOIL degalinės. Pravažiuoti pirmus vartus (10A), tęsti iki metalinių vartų, po jų sukti į dešinę.</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">&#128222;</div>
+                    <div class="contact-item-text">
+                        <h4>Telefonai</h4>
+                        <a href="tel:+37067159550">+370 671 59550</a> &mdash; Pagrindinis<br>
+                        <a href="tel:+37067859083">+370 678 59083</a> &mdash; Tomas (serviso vadovas)<br>
+                        <a href="tel:+37067162262">+370 671 62262</a> &mdash; Jonas (dirbtuvių vadovas)
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">&#128231;</div>
+                    <div class="contact-item-text">
+                        <h4>El. paštas</h4>
+                        <a href="mailto:tomas@automobiliuremontas.lt">tomas@automobiliuremontas.lt</a><br>
+                        <a href="mailto:jonas@automobiliuremontas.lt">jonas@automobiliuremontas.lt</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">&#128337;</div>
+                    <div class="contact-item-text">
+                        <h4>Darbo laikas</h4>
+                        <p>Pirmad. - Penktad.: 08:00 - 17:00<br>
+                        Telefonas: 09:00 - 16:00</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">&#127760;</div>
+                    <div class="contact-item-text">
+                        <h4>Socialiniai tinklai</h4>
+                        <a href="https://www.facebook.com/automobiliuremontas/" target="_blank" rel="noopener">Facebook</a> &bull;
+                        <a href="https://www.youtube.com/automobiliuremontas" target="_blank" rel="noopener">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2294.5!2d23.9567!3d54.8967!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46e722e0e0e0e0e0%3A0x0!2sDraugyst%C4%97s+g.+10G%2C+Kaunas!5e0!3m2!1slt!2slt!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>&copy; 2026 MB Septintas &mdash; Servisas 007. Visos teisės saugomos.</p>
+</footer>
+
+</body>
+</html>
