@@ -652,183 +652,531 @@
         }
 
         /* ── FACEBOOK FEED ── */
-        .fb-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-bottom: 32px;
-        }
-
-        @media (max-width: 960px) {
-            .fb-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-        }
-
-        .fb-post {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            overflow: hidden;
+        .fb-pagecard {
             display: flex;
-            flex-direction: column;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            color: inherit;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            background: linear-gradient(135deg, rgba(24,119,242,0.08) 0%, var(--bg-card) 55%, rgba(24,119,242,0.04) 100%);
+            border: 1px solid rgba(24,119,242,0.22);
+            border-radius: 22px;
+            padding: 22px 28px;
+            margin-bottom: 26px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .fb-post:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        .fb-pagecard::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(24,119,242,0.18) 0%, transparent 70%);
+            pointer-events: none;
         }
 
-        .fb-post-head {
+        .fb-pageinfo {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 18px 20px 14px;
+            gap: 18px;
+            position: relative;
+            z-index: 1;
         }
 
-        .fb-avatar {
-            width: 44px;
-            height: 44px;
+        .fb-pagelogo {
+            width: 62px;
+            height: 62px;
             border-radius: 50%;
-            background: var(--accent);
+            background: linear-gradient(135deg, #1877F2 0%, #0d5bbd 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            border: 2px solid var(--border-light);
+            box-shadow: 0 10px 26px rgba(24,119,242,0.35), 0 0 0 3px rgba(255,255,255,0.06);
         }
 
-        .fb-avatar svg {
-            width: 22px;
-            height: 22px;
+        .fb-pagelogo svg {
+            width: 34px;
+            height: 34px;
+            fill: white;
         }
 
-        .fb-post-meta {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .fb-post-name {
-            font-size: 14px;
-            font-weight: 700;
+        .fb-pagename {
+            font-size: 17px;
+            font-weight: 800;
             color: var(--text);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            letter-spacing: -0.2px;
         }
 
-        .fb-verified {
-            color: var(--accent);
-            font-size: 12px;
-        }
-
-        .fb-post-time {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .fb-logo-badge {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
+        .fb-pagename svg {
+            width: 16px;
+            height: 16px;
             color: #1877F2;
         }
 
-        .fb-post-body {
-            padding: 0 20px 16px;
+        .fb-pagemeta {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .fb-pagestats {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fb-pagestats-divider {
+            width: 1px;
+            height: 34px;
+            background: var(--border);
+        }
+
+        .fb-stat-item {
+            text-align: center;
+        }
+
+        .fb-stat-num {
+            font-family: 'Libre Caslon Text', 'Times New Roman', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        .fb-stat-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .fb-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            background: rgba(239,68,68,0.12);
+            border: 1px solid rgba(239,68,68,0.35);
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #ff6b6b;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+        }
+
+        .fb-live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            box-shadow: 0 0 0 0 rgba(239,68,68,0.6);
+            animation: livePulse 1.6s infinite;
+        }
+
+        @keyframes livePulse {
+            0%   { box-shadow: 0 0 0 0 rgba(239,68,68,0.55); }
+            70%  { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
+            100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+        }
+
+        .fb-showcase {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 24px;
+            margin-bottom: 26px;
+        }
+
+        .fb-hero-post {
+            position: relative;
+            display: block;
+            border-radius: 26px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            text-decoration: none;
+            color: white;
+            border: 1px solid var(--border);
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+            isolation: isolate;
+        }
+
+        .fb-hero-post:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 32px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(232,130,42,0.3);
+        }
+
+        .fb-hero-img {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+            z-index: 0;
+        }
+
+        .fb-hero-post:hover .fb-hero-img {
+            transform: scale(1.06);
+        }
+
+        .fb-hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(12,12,14,0) 0%, rgba(12,12,14,0.15) 38%, rgba(12,12,14,0.78) 76%, rgba(12,12,14,0.96) 100%);
+            z-index: 1;
+        }
+
+        .fb-hero-pill {
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            background: rgba(232,130,42,0.96);
+            color: white;
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 999px;
+            box-shadow: 0 6px 22px rgba(232,130,42,0.35);
+            z-index: 2;
+        }
+
+        .fb-hero-pill svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .fb-hero-fbmark {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .fb-hero-fbmark svg {
+            width: 20px;
+            height: 20px;
+            fill: #1877F2;
+        }
+
+        .fb-hero-content {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 30px 30px 28px;
+            z-index: 2;
+        }
+
+        .fb-hero-meta {
+            font-size: 11px;
+            color: rgba(255,255,255,0.75);
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .fb-hero-title {
+            font-family: 'Libre Caslon Text', 'Times New Roman', serif;
+            font-size: 30px;
+            line-height: 1.12;
+            font-weight: 700;
+            margin: 0 0 14px;
+            color: white;
+            letter-spacing: -0.4px;
+        }
+
+        .fb-hero-body {
+            font-size: 14px;
+            line-height: 1.55;
+            color: rgba(255,255,255,0.82);
+            margin: 0 0 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .fb-hero-stats {
+            display: flex;
+            gap: 22px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .fb-hero-stats span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.92);
+            font-weight: 600;
+        }
+
+        .fb-hero-stats svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .fb-side-stack {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .fb-side-post {
+            position: relative;
+            display: grid;
+            grid-template-columns: 42% 1fr;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .fb-side-post:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+            box-shadow: 0 18px 38px rgba(0,0,0,0.45);
+        }
+
+        .fb-side-img {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .fb-side-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0,0,0,0) 55%, rgba(20,20,22,0.75) 100%);
+        }
+
+        .fb-side-content {
+            padding: 22px 22px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
+
+        .fb-side-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .fb-side-meta {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+        }
+
+        .fb-side-fb {
+            width: 16px;
+            height: 16px;
+            fill: #1877F2;
+            opacity: 0.85;
+        }
+
+        .fb-side-text {
             font-size: 14px;
             color: var(--text-secondary);
-            line-height: 1.6;
+            line-height: 1.55;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
             flex: 1;
         }
 
-        .fb-post-image {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            display: block;
-        }
-
-        .fb-post-stats {
+        .fb-side-stats {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 20px;
+            gap: 16px;
+            margin-top: 14px;
+            padding-top: 12px;
             border-top: 1px solid var(--border);
-            font-size: 13px;
+            font-size: 12px;
             color: var(--text-muted);
+            font-weight: 600;
         }
 
-        .fb-stat {
+        .fb-side-stats span {
             display: inline-flex;
             align-items: center;
             gap: 6px;
         }
 
-        .fb-stat svg {
+        .fb-side-stats svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .fb-syncbar {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 24px;
+            background: linear-gradient(90deg, rgba(24,119,242,0.07) 0%, var(--bg-card) 100%);
+            border: 1px solid rgba(24,119,242,0.2);
+            border-radius: 18px;
+        }
+
+        .fb-sync-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 16px rgba(34,197,94,0.7);
+            animation: syncPulse 2.2s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes syncPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: 0.55; transform: scale(0.8); }
+        }
+
+        .fb-sync-text {
+            flex: 1;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .fb-sync-text strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .fb-sync-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            background: #1877F2;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+            white-space: nowrap;
+            box-shadow: 0 8px 22px rgba(24,119,242,0.3);
+        }
+
+        .fb-sync-cta:hover {
+            background: #0d5bbd;
+            transform: translateX(3px);
+            box-shadow: 0 12px 28px rgba(24,119,242,0.4);
+        }
+
+        .fb-sync-cta svg {
             width: 14px;
             height: 14px;
         }
 
-        .fb-cta-wrap {
-            text-align: center;
+        @media (max-width: 960px) {
+            .fb-pagecard {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 22px;
+            }
+            .fb-pagestats {
+                width: 100%;
+                justify-content: space-between;
+                gap: 16px;
+            }
+            .fb-showcase {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .fb-hero-post {
+                aspect-ratio: 4 / 5;
+            }
+            .fb-hero-title {
+                font-size: 24px;
+            }
         }
 
-        .fb-cta-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 14px 26px;
-            border-radius: 999px;
-            transition: all 0.25s ease;
-        }
-
-        .fb-cta-btn:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
-        }
-
-        .fb-cta-btn svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .fb-auto-note {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 18px;
-            font-size: 12px;
-            color: var(--text-muted);
-            padding: 6px 14px;
-            background: rgba(232, 130, 42, 0.08);
-            border-radius: 999px;
-        }
-
-        .fb-auto-note .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #34a853;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
+        @media (max-width: 640px) {
+            .fb-pageinfo {
+                gap: 14px;
+            }
+            .fb-pagelogo {
+                width: 54px;
+                height: 54px;
+            }
+            .fb-pagelogo svg {
+                width: 28px;
+                height: 28px;
+            }
+            .fb-pagename {
+                font-size: 15px;
+            }
+            .fb-stat-num {
+                font-size: 20px;
+            }
+            .fb-hero-post {
+                aspect-ratio: 3 / 4;
+            }
+            .fb-hero-content {
+                padding: 22px 22px 20px;
+            }
+            .fb-hero-title {
+                font-size: 22px;
+            }
+            .fb-side-post {
+                grid-template-columns: 38% 1fr;
+            }
+            .fb-side-content {
+                padding: 18px 16px 16px 14px;
+            }
+            .fb-side-text {
+                font-size: 13px;
+                -webkit-line-clamp: 2;
+            }
+            .fb-syncbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+                padding: 18px 20px;
+            }
+            .fb-sync-cta {
+                width: 100%;
+                justify-content: center;
+            }
         }
 
         /* ── FINANCING ── */
@@ -1607,86 +1955,115 @@
 <section id="facebook">
     <div class="container">
         <div class="section-header reveal">
-            <div class="section-label">Facebook</div>
-            <h2 class="section-title">Naujausi iš mūsų puslapio</h2>
-        </div>
-        <div class="fb-grid reveal">
-            <a class="fb-post" href="https://www.facebook.com/automobiliuremontas" target="_blank" rel="noopener">
-                <div class="fb-post-head">
-                    <div class="fb-avatar">
-                        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95 0-5.52-4.48-10-10-10z"/></svg>
-                    </div>
-                    <div class="fb-post-meta">
-                        <div class="fb-post-name">Servisas 007 <span class="fb-verified">&#10003;</span></div>
-                        <div class="fb-post-time">prieš 2 dienas &middot; Kaunas</div>
-                    </div>
-                    <svg class="fb-logo-badge" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                </div>
-                <div class="fb-post-body">Šiandien baigėme dar vieną Landi Renzo Omegas sistemos montavimą. BMW 3 serijos, viskas veikia kaip laikrodis. Jei galvojate apie dujas, užsukit konsultacijai, suskaičiuosim atsipirkimo laiką jūsų konkrečiam automobiliui.</div>
-                <img class="fb-post-image" src="https://www.automobiliuremontas.lt/wp-content/uploads/2020/03/Landi-Renzo-Omegas-Akcija-760x426.jpg" alt="Landi Renzo montavimas" loading="lazy">
-                <div class="fb-post-stats">
-                    <span class="fb-stat">
-                        <svg viewBox="0 0 24 24" fill="#E8822A" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        47
-                    </span>
-                    <span class="fb-stat">12 komentarų</span>
-                    <span class="fb-stat">Peržiūrėti &rarr;</span>
-                </div>
-            </a>
-
-            <a class="fb-post" href="https://www.facebook.com/automobiliuremontas" target="_blank" rel="noopener">
-                <div class="fb-post-head">
-                    <div class="fb-avatar">
-                        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95 0-5.52-4.48-10-10-10z"/></svg>
-                    </div>
-                    <div class="fb-post-meta">
-                        <div class="fb-post-name">Servisas 007 <span class="fb-verified">&#10003;</span></div>
-                        <div class="fb-post-time">prieš 6 dienų &middot; Kaunas</div>
-                    </div>
-                    <svg class="fb-logo-badge" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                </div>
-                <div class="fb-post-body">Cypsi stabdant? Neatidėliokit. Šiandien klientui keitėme trinkeles ir diskus, pagavom laiku prieš pat ratą. Mūsų principas paprastas, neparduodam to, ko nereikia, bet ir nemeluojame kai matome problemą.</div>
-                <img class="fb-post-image" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/stabdziai_slaideriui-760x426.jpg" alt="Stabdžių remontas" loading="lazy">
-                <div class="fb-post-stats">
-                    <span class="fb-stat">
-                        <svg viewBox="0 0 24 24" fill="#E8822A" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        31
-                    </span>
-                    <span class="fb-stat">8 komentarų</span>
-                    <span class="fb-stat">Peržiūrėti &rarr;</span>
-                </div>
-            </a>
-
-            <a class="fb-post" href="https://www.facebook.com/automobiliuremontas" target="_blank" rel="noopener">
-                <div class="fb-post-head">
-                    <div class="fb-avatar">
-                        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95 0-5.52-4.48-10-10-10z"/></svg>
-                    </div>
-                    <div class="fb-post-meta">
-                        <div class="fb-post-name">Servisas 007 <span class="fb-verified">&#10003;</span></div>
-                        <div class="fb-post-time">prieš 2 savaites &middot; Kaunas</div>
-                    </div>
-                    <svg class="fb-logo-badge" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                </div>
-                <div class="fb-post-body">Audi S4 su pilna dujų sistema. Klientas sutaupys apie 60 procentų degalams. Dirbom tris dienas, padarėm kruopščiai, su Landi Renzo Omegas kuro valdymu. Vaizdas po kapoto, kad matytumėt kaip viskas atrodo.</div>
-                <img class="fb-post-image" src="https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/184325-s4-audi-2014-desktop-wallpaper-1680x1050-760x430.jpg" alt="Audi S4 dujų įranga" loading="lazy">
-                <div class="fb-post-stats">
-                    <span class="fb-stat">
-                        <svg viewBox="0 0 24 24" fill="#E8822A" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        89
-                    </span>
-                    <span class="fb-stat">23 komentarų</span>
-                    <span class="fb-stat">Peržiūrėti &rarr;</span>
-                </div>
-            </a>
+            <div class="section-label">Facebook live</div>
+            <h2 class="section-title">Kas vyksta serviso gyvenime</h2>
         </div>
 
-        <div class="fb-cta-wrap reveal">
-            <a class="fb-cta-btn" href="https://www.facebook.com/automobiliuremontas" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                Visi įrašai Facebook puslapyje
+        <div class="fb-pagecard reveal">
+            <div class="fb-pageinfo">
+                <div class="fb-pagelogo">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </div>
+                <div>
+                    <div class="fb-pagename">
+                        Servisas 007
+                        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.707 8.707l-7 7a1 1 0 01-1.414 0l-3-3a1 1 0 011.414-1.414L10 13.586l6.293-6.293a1 1 0 011.414 1.414z"/></svg>
+                    </div>
+                    <div class="fb-pagemeta">Automobilių servisas &middot; Kaunas &middot; Atsako paprastai per 1 val.</div>
+                </div>
+            </div>
+            <div class="fb-pagestats">
+                <div class="fb-stat-item">
+                    <div class="fb-stat-num">2,847</div>
+                    <div class="fb-stat-label">Sekėjų</div>
+                </div>
+                <div class="fb-pagestats-divider"></div>
+                <div class="fb-stat-item">
+                    <div class="fb-stat-num">4.9</div>
+                    <div class="fb-stat-label">&#9733; Reitingas</div>
+                </div>
+                <div class="fb-pagestats-divider"></div>
+                <div class="fb-live">
+                    <span class="fb-live-dot"></span>
+                    Live
+                </div>
+            </div>
+        </div>
+
+        <div class="fb-showcase reveal">
+            <a class="fb-hero-post" href="https://www.facebook.com/automobiliuremontas" target="_blank" rel="noopener">
+                <div class="fb-hero-img" style="background-image:url('https://www.automobiliuremontas.lt/wp-content/uploads/2020/03/Landi-Renzo-Omegas-Akcija-760x426.jpg');"></div>
+                <div class="fb-hero-gradient"></div>
+                <div class="fb-hero-pill">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM9.5 16.5v-9l7 4.5-7 4.5z"/></svg>
+                    Naujausias įrašas
+                </div>
+                <div class="fb-hero-fbmark">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </div>
+                <div class="fb-hero-content">
+                    <div class="fb-hero-meta">prieš 2 dienas &middot; Kaunas</div>
+                    <h3 class="fb-hero-title">Dar vienas Landi Renzo Omegas montavimas</h3>
+                    <p class="fb-hero-body">BMW 3 serijos, viskas veikia kaip laikrodis. Galvojat apie dujas? Užsukit konsultacijai, suskaičiuosim atsipirkimo laiką jūsų automobiliui.</p>
+                    <div class="fb-hero-stats">
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="#ff4757" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            47 reakcijos
+                        </span>
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.85)" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                            12 komentarų
+                        </span>
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.85)" xmlns="http://www.w3.org/2000/svg"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+                            8
+                        </span>
+                    </div>
+                </div>
             </a>
-            <div class="fb-auto-note"><span class="dot"></span> Atnaujinama automatiškai, kai paskelbiate naują įrašą</div>
+
+            <div class="fb-side-stack">
+                <a class="fb-side-post" href="https://www.facebook.com/automobiliuremontas" target="_blank" rel="noopener">
+                    <div class="fb-side-img" style="background-image:url('https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/stabdziai_slaideriui-760x426.jpg');"></div>
+                    <div class="fb-side-content">
+                        <div class="fb-side-top">
+                            <div class="fb-side-meta">prieš 6 dienų</div>
+                            <svg class="fb-side-fb" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </div>
+                        <div class="fb-side-text">Cypsi stabdant? Neatidėliokit. Keitėme trinkeles ir diskus, pagavom laiku prieš pat ratą.</div>
+                        <div class="fb-side-stats">
+                            <span><svg viewBox="0 0 24 24" fill="#ff4757" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>31</span>
+                            <span>8 komentarų</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="fb-side-post" href="https://www.facebook.com/automobiliuremontas" target="_blank" rel="noopener">
+                    <div class="fb-side-img" style="background-image:url('https://www.automobiliuremontas.lt/wp-content/uploads/2016/02/184325-s4-audi-2014-desktop-wallpaper-1680x1050-760x430.jpg');"></div>
+                    <div class="fb-side-content">
+                        <div class="fb-side-top">
+                            <div class="fb-side-meta">prieš 2 savaites</div>
+                            <svg class="fb-side-fb" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </div>
+                        <div class="fb-side-text">Audi S4 pilna dujų sistema. Klientas sutaupys apie 60 procentų degalams. Landi Renzo Omegas kuro valdymas.</div>
+                        <div class="fb-side-stats">
+                            <span><svg viewBox="0 0 24 24" fill="#ff4757" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>89</span>
+                            <span>23 komentarai</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="fb-syncbar reveal">
+            <div class="fb-sync-dot"></div>
+            <div class="fb-sync-text">
+                <strong>Sinchronizuojama tiesiogiai iš Facebook puslapio.</strong> Kai paskelbiate naują įrašą, jis čia atsiranda per kelias minutes, be papildomo darbo.
+            </div>
+            <a class="fb-sync-cta" href="https://www.facebook.com/automobiliuremontas" target="_blank" rel="noopener">
+                Atidaryti Facebook
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+            </a>
         </div>
     </div>
 </section>
